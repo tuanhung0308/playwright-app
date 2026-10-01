@@ -162,7 +162,7 @@ test('date pickers', async ({ page }) => {
     const expectedDate = date.getDate().toString()
     const expectedMonthShot = date.toLocaleString('En-US', { month: 'short' })
     const expectedMonthLong = date.toLocaleString('En-US', { month: 'long' })
-    const expectedYear = date.getFullYear()
+    const expectedYear = date.getFullYear()     
     const dateToAssert = `${expectedMonthShot} ${expectedDate}, ${expectedYear}`
 
     let calendarMonthAndYear = await page.locator('nb-calendar-view-mode').textContent()
@@ -171,7 +171,7 @@ test('date pickers', async ({ page }) => {
         await page.locator('nb-calendar-pageable-navigation [data-name="chevron-right"]').click()
         calendarMonthAndYear = await page.locator('nb-calendar-view-mode').textContent()
     }
-
+    
     await page.locator('[class="day-cell ng-star-inserted"]').getByText(expectedDate, {exact: true}).click()
     await expect(calendarInputField).toHaveValue(dateToAssert)
 })
@@ -179,7 +179,7 @@ test('date pickers', async ({ page }) => {
 // test ('sliders', async ({ page }) => {
 //     const temGauge = page.locator('[tabtitle="Temperature"] ngx-temperature-dragger circle')
 //     await temGauge.evaluate(node => {
-//         node.setAttribute('cx', '232.620')
+//         node.setAttribute('cx', '232.620')       
 //         node.setAttribute('cy', '232.620')
 //     })
 //     await temGauge.click()
