@@ -42,27 +42,12 @@ jobs:
         working-directory: ./pw-practice-app
         run: npm ci
 
-      # 6. Khởi động Angular app ở chế độ nền (background)
-      #    Ghi log ra file để debug nếu app không lên được
-      - name: Start Angular app in background
-        working-directory: ./pw-practice-app
-        run: nohup npm start > ../angular-app.log 2>&1 &
-
-      # 7. Đợi tới khi app thật sự sẵn sàng ở cổng 4200 rồi mới chạy tiếp
-      #    (ng serve build lần đầu khá lâu, nên set timeout cao ~180s)
-      - name: Wait for Angular app to be ready
-        run: npx wait-on http://localhost:4200 --timeout 180000
-
-      # 8. Chạy toàn bộ Playwright test
+      # 6. Chạy toàn bộ Playwright test; webServer trong playwright.config.ts
+      #    sẽ tự khởi động Angular app và đợi app sẵn sàng.
       - name: Run Playwright tests
         run: npx playwright test
 
-      # 9. In log app Angular ra nếu có bước nào fail, để debug dễ hơn
-      - name: Show Angular app log on failure
-        if: failure()
-        run: cat angular-app.log
-
-      # 10. Luôn upload report (dù pass hay fail) để tải về xem
+      # 7. Luôn upload report (dù pass hay fail) để tải về xem
       - name: Upload Playwright HTML report
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,7 +56,7 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
-      # 11. Upload video/trace của các test fail (nếu có) để debug sâu hơn
+      # 8. Upload video/trace của các test fail (nếu có) để debug sâu hơn
       - name: Upload test-results (videos, traces)
         if: failure()
         uses: actions/upload-artifact@v4
